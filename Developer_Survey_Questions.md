@@ -1,192 +1,207 @@
-# ERC Standards Development Survey Questions
+# Developer Survey Questions
 
-## Demographic & Experience
+This document contains the developer-survey instrument used to study ERC specification understanding, implementation practices, security risks, dependency composition, signature construction, system integration, and future ecosystem evolution.
 
-### Q1
-How many years of experience do you have with smart contract development?
+For agreement-based items, participants indicated their level of agreement using the survey Likert scale.
 
-### Q2
+## Survey Instrument
+
+### A. Developer Background and ERC Experience
+
+#### Q1
+
+How many years of experience do you have with smart contract development ?
+
+#### Q2
+
 Self-assessed skill level: On a scale of 1–5, how would you rate your proficiency with smart contract development?
 
-### Q3
-How frequently do you work with ERC standards in your projects?
+#### Q3
 
-### Q4
-Standards implemented: Which ERC standards have you implemented or interacted with most frequently?
+How frequently do you work with ERC standards in your projects ?
 
----
+#### Q4
 
-## ERC Specifications & Documentation
+Standards implemented : Which ERC standards have you implemented or interacted frequently, please list all?
 
-### Q5_1
-I find ERC standard specifications clear and easy to implement.
+### B. ERC Specification Understanding and Implementation Practice
 
-### Q5_2
-The current documentation for ERC standards is sufficient for implementation.
+#### Q5_1
 
-### Q5_3
-I regularly verify my implementations against official standard specifications.
+ERC specifications: - Specification Clarity: I find ERC standard specifications clear and easy to implement. ERC specifications clearly define the expected behaviour, required functions, events, return values, and edge cases needed for a correct implementation.
 
-### Q5_4
-I encounter compatibility issues due to different interpretations or misunderstandings of ERC standards.
+#### Q5_2
 
----
+ERC specifications: - Implementation Guidance: ERC documentation provides enough implementation guidance to help developers avoid common mistakes, ambiguous interpretations, and incomplete implementations.
 
-## Security & Implementation Practices
+#### Q5_3
 
-### Q6
-Security considerations highly influence my choice of which ERC standard to implement in a project.
+ERC specifications: - Security Guidance: ERC specifications sufficiently explain the security implications of implementation choices, including approvals, hooks, signatures, replay protection, and interoperability assumptions.
 
-### Q7
-It is difficult to understand these security-related terms ("Signature (ECDSA)", "Nonce", "Deadline", "DOMAIN_SEPARATOR") from the specification documents and often need expert evaluation or automated auditing for correctness.
+#### Q5_4
 
-### Q8
-I choose to follow an existing, deployed contract when it comes to implementation rather than reading all specifications manually from scratch to implement.
+ERC specifications: - Ambiguity and Interpretation: I have encountered cases where different developers, auditors, tools, wallets, or marketplaces interpret the same ERC requirement differently.
 
-### Q9
-Analysing specific targeted functions (e.g., batch transfers, approvals) for compliance and security is more valuable than running general vulnerability scans. Example being targeted research for vulnerabilities on `safeBatchTransferFrom`, `setApprovalForAll`, etc.
+#### Q5_5
 
-### Q10
-I acknowledge and ensure that my smart contract implementations adhere to the mandatory dependencies among ERC standards. I understand that several ERC standards are interdependent, with some—such as ERC-721, ERC-1155—requiring the implementation of foundational standards like ERC-165 to enable compatibility, interface detection, and secure interoperability across contracts.
+ERC specifications: - Compatibility Risk: Ambiguities or missing details in ERC specifications can lead to compatibility issues across wallets, dApps, marketplaces, bridges, or other smart contracts.
 
-**Reference links:**
-- https://eips.ethereum.org/EIPS/eip-1155
-- https://eips.ethereum.org/EIPS/eip-721
-- https://github.com/BatchTransfer/BATCHAUDIT/blob/main/reference.md
+#### Q6
 
----
+Security prioritisation: When selecting or implementing an ERC standard, I explicitly evaluate its security implications, including approval scope, signature/replay risks, receiver-hook behavior, dependency requirements, and interoperability impact, rather than choosing the standard based only on functionality, popularity, or gas efficiency.
 
-## Dependencies & Interoperability
+#### Q7
 
-### Q11
-Correctly implementing ERC dependencies significantly improves my contracts’ interoperability with wallets, dApps, and marketplaces.
+Practice: When implementing ERC-based smart contracts, I often rely on existing deployed contracts, widely used code templates as implementation guides, rather than reading all specifications manually from scratch to implement.
 
-### Q12
-How strongly do you agree or disagree: I often verify that all mandatory ERC dependencies are fully and correctly implemented before deployment.
+### C. Dependency Composition and Interoperability
 
-### Q13
-I intentionally implement only part of an ERC’s specification when I believe some features are unnecessary for my use case.
+#### Q8
 
-### Q14_1
-I find it easy to discover dependencies between different ERC standards.
+When implementing ERC-based smart contracts, I explicitly verify that all mandatory standard dependencies are correctly implemented and semantically compatible. For example, ERC-721 and ERC-1155 rely on ERC-165 interface detection to support interoperability with wallets, marketplaces, and other contracts; therefore, missing or incorrect dependency implementation may cause compatibility failures or security-relevant integration errors.
 
-### Q14_2
-I have encountered interoperability issues due to missing ERC dependencies.
+Reference links :
 
-### Q14_3
-I have deployed ERC-based smart contracts across multiple EVM-compatible chains (e.g., Ethereum, BSC, Polygon, Avalanche).
+https://eips.ethereum.org/EIPS/eip-1155, 
+https://eips.ethereum.org/EIPS/eip-721
 
-### Q14_4
-The current tooling (specification documents, tools) adequately supports developers in ERC dependency management where dependencies are clearly organised with mandatory specifications.
+#### Q9
 
----
+Dependency Impact: Correct implementation of EIP dependencies is essential for both interoperability and security. For example, ERC-2612 `permit` depends on EIP-712 domain-separated signing; incorrect construction of the signing domain can turn a compatibility issue into a replay or unauthorized-approval risk.
 
-## Security Considerations in Practice
+#### Q10
 
-### Q15_1
-I am aware of security pitfalls specific to each ERC standard I implement.
+I have intentionally implemented a partial ERC specification when certain functions, events, interfaces, or dependency requirements were unnecessary for my use case, after assessing that the deviation would not break interoperability or introduce security risks.
 
-### Q15_2
-I prioritise security compliance over gas optimisation in standard implementation.
+#### Q11_1
 
-### Q15_3
-I use specific security tools for ERC standard compliance checking.
+Dependency Management and Interoperability :
+Please indicate your level of agreement with the following statements. - Dependency Discoverability: I find it easy to identify which ERC standards, interfaces, extensions, or EIPs my contract must support in order to remain compliant and interoperable.
 
-### Q15_4
-I have encountered security vulnerabilities related to incorrect standard implementation.
+#### Q11_2
 
----
+Dependency Management and Interoperability :
+Please indicate your level of agreement with the following statements. - Interoperability Failures: I have encountered interoperability issues due to missing ERC dependencies.
 
-## Specific ERC-1155 & ERC-721 Security Risks
+#### Q11_3
 
-### Q16
-Please rate your level of agreement:  
-ERC-1155: "Batch transfer" (`safeBatchTransferFrom`) of tokens have magnified risk due to large number of tokens involved if specifications implemented incorrectly in the smart contract.
+Dependency Management and Interoperability :
+Please indicate your level of agreement with the following statements. - Multi-Chain Deployment: I have deployed or integrated ERC-based smart contracts across multiple EVM-compatible chains, where differences in chainId, infrastructure, or ecosystem assumptions can affect compatibility and security.
 
-**Reference links:**
-- https://eips.ethereum.org/EIPS/eip-1155
-- https://eips.ethereum.org/EIPS/eip-721
-- https://github.com/BatchTransfer/BATCHAUDIT/blob/main/reference.md
+### D. Signature Construction Correctness
 
-### Q17
-I agree that there are specific phishing risks associated with `setApprovalForAll`, where a malicious actor (unauthorised operator) can trick a user into signing an order that exploits their existing, broad approval.
+#### Q12_1
 
-### Q18_1
-Gravity of Risk: I believe the security risks posed by `setApprovalForAll` are a critical and widespread issue for the average NFT holder, not just a theoretical or edge-case problem.
+Signature Construction Correctness:
+Please rate your agreement with the following statements about signature-based authorisation in smart contracts, including ERC-20, ERC-712, ERC-2612 permit, ERC-1271, ERC-5267, and related mechanisms. - Specification Comprehension Gap: I find it difficult to determine from the EIP specifications alone whether a signature-based authorization implementation correctly handles ECDSA signatures, nonce usage, deadline checks, DOMAIN_SEPARATOR construction, and replay protection.
 
-### Q18_2
-Protocol-Level Problem: I consider the current `setApprovalForAll` implementation to be a fundamental flaw in the ERC-721/1155 standards that should be addressed at the protocol level, not just through user education.
+#### Q12_2
 
-### Q18_3
-Mitigation - Time-Bound Approvals: Implementing an expiry mechanism for operator approvals (e.g., `approveForAll(operator, expiryTimestamp)`) would be a highly effective way to mitigate these risks.
+Signature Construction Correctness:
+Please rate your agreement with the following statements about signature-based authorisation in smart contracts, including ERC-20, ERC-712, ERC-2612 permit, ERC-1271, ERC-5267, and related mechanisms. - When constructing signature-based authorisation, I understand the complete flow from off-chain signature generation to on-chain verification and state update, including how permit, approve, transferFrom, and operator-based approvals interact.
 
-### Q18_4
-Developer Responsibility: Smart contract developers building marketplaces or wallets have a responsibility to implement safeguards (e.g., clear warnings, default expiries) to protect users from this vulnerability.
+#### Q12_3
 
-### Q19
-If an "owner" provides approval to "operator" using `setApprovalForAll` function and this "operator" continues to provide further secondary, tertiary approvals to other operators with or without owner's knowledge, do you agree that these secondary, tertiary approvals are authentic and valid cases?
+Signature Construction Correctness:
+Please rate your agreement with the following statements about signature-based authorisation in smart contracts, including ERC-20, ERC-712, ERC-2612 permit, ERC-1271, ERC-5267, and related mechanisms. - I understand ERC specifications of ERC-712 and how the ERC-712 DOMAIN_SEPARATOR binds a signature to a specific authorisation domain at the wallet side using fields such as contract name, version, chainId, verifyingContract, and optional salt.
 
----
+#### Q12_4
 
-## Token Receiver Hooks
+Signature Construction Correctness:
+Please rate your agreement with the following statements about signature-based authorisation in smart contracts, including ERC-20, ERC-712, ERC-2612 permit, ERC-1271, ERC-5267, and related mechanisms. - When implementing ERC-2612 permit logic, I agree that it is hard or require special knowledge to understand that nonce, deadline, spender/operator, token scope, amount, and authorization target are correctly enforced to prevent replay or unintended reuse.
 
-### Q20
-ERC-721, ERC-1155, ERC-1363, ERC-777: I am aware and agree that for a smart contract to safely receive tokens, it MUST implement a `tokensReceived`, `onERC1155BatchReceived`, and `onTransferReceived` hook as a critical safeguard for the function.
+#### Q12_5
 
-**Reference links:**
-- https://eips.ethereum.org/EIPS/eip-1155
-- https://eips.ethereum.org/EIPS/eip-721
-- https://github.com/BatchTransfer/BATCHAUDIT/blob/main/reference.md
+Signature Construction Correctness:
+Please rate your agreement with the following statements about signature-based authorisation in smart contracts, including ERC-20, ERC-712, ERC-2612 permit, ERC-1271, ERC-5267, and related mechanisms. - I understand that signatures or off-chain authorizations may become replayable across chains, contracts, versions, proxies, forks, or deployment contexts if the domain separator is missing, incomplete, stale, or incorrectly constructed.
 
-### Q21_1
-Risk - Re-entrancy: I agree that these receiver hooks introduce a major re-entrancy attack vector and must be designed with the checks-effects-interactions pattern in mind.
+#### Q12_6
 
-### Q21_2
-Risk - Token Lock/Loss: I understand that failing to implement receiver hook functions will result in transferred tokens being permanently locked and unrecoverable in the recipient contract for these standards.
+Signature Construction Correctness:
+Please rate your agreement with the following statements about signature-based authorisation in smart contracts, including ERC-20, ERC-712, ERC-2612 permit, ERC-1271, ERC-5267, and related mechanisms. - Replay Risk: I know the risks involved with cached stored domain separators, incorrect chainId and verifyingContract and its impact will lead to cross-chain and contract replay attacks and loss of money.
 
-### Q21_3
-Development Diligence: In my own development, I meticulously check the token standard I am integrating and always implement the required receiver interface before deployment.
+#### Q12_7
 
-### Q21_4
-Testing: I rigorously test receiver hook implementations using fuzzers/invariants to simulate malicious token contracts and unexpected call paths.
+Signature Construction Correctness:
+Please rate your agreement with the following statements about signature-based authorisation in smart contracts, including ERC-20, ERC-712, ERC-2612 permit, ERC-1271, ERC-5267, and related mechanisms. - I often consider how wallets, marketplaces, bridges, relayers, and other external protocols interpret the signed message, displayed signing fields, approval scope, and resulting authorisation effect.
 
----
+#### Q12_8
 
-## Tooling & Ecosystem Needs
+Signature Construction Correctness:
+Please rate your agreement with the following statements about signature-based authorisation in smart contracts, including ERC-20, ERC-712, ERC-2612 permit, ERC-1271, ERC-5267, and related mechanisms. - Mitigation: I would benefit from automated tools or audit checklists that specifically verify signature construction correctness, including domain separator fields, nonce/deadline handling, wallet interpretation, proxy behaviour, and replay resistance.
 
-### Q22_1
-I would benefit from automated security auditing frameworks and targeted analysis tools.
+### E. Transfer-Operation Correctness
 
-### Q22_2
-Standardised "reference implementations" would improve my development process.
+#### Q13_1
 
-### Q22_3
-I need better tools for managing ERC standard dependencies.
+ERC Specifications and Security Considerations : - Security vs Gas Optimisation: When implementing ERC standards, I prioritise specification correctness and security-preserving behaviour over gas optimisation when these goals conflict.
 
-### Q22_4
-The current ERC standardization process meets developer needs.
+#### Q13_2
 
-### Q23
-The growing number of ERC standards makes smart contract development more difficult due to fragmentation.
+ERC Specifications and Security Considerations : - Incorrect Standard Implementation: I have encountered, audited, or fixed security vulnerabilities caused by incorrect, incomplete, or inconsistent implementation of ERC standard requirements.
 
-### Q24
-Niche ERC standards (e.g., NFT rentals, royalty management) provide valuable functionality that justifies their complexity.
+#### Q13_3
 
----
+ERC Specifications and Security Considerations : - Batch Transfer Risk: ERC-1155 batch-transfer functions such as safeBatchTransferFrom introduce amplified risk because a single incorrectly implemented call may affect multiple token IDs, balances, receiver checks, and state updates within one transaction.
 
-## Future Outlook & Adoption
+### F. Authority Boundary and Approval Risks
 
-### Q25_1
-I am confident in adopting new ERC standards quickly.
+#### Q14
 
-### Q25_2
-The current pace of ERC standard development is appropriate.
+Delegated Authorisation and Approval Propagation: Please indicate how much you agree or disagree:
 
-### Q25_3
-I see value in more specialised ERC standards for specific use cases.
+When an owner grants approval to a spender or operator through mechanisms such as ERC-20 approve, ERC-2612 permit, or ERC-721/ERC-1155 setApprovalForAll, and this operator" continues to provide further approvals to other operators with or without owners knowledge, do you agree that these delegated approvals authentic and valid cases?"
 
-### Q25_4
-The ERC ecosystem is evolving in a developer-friendly direction.
+#### Q15_1
 
-### Q25_5
-I would support stricter security and compatibility reviews before finalising new ERC standards.
+Please indicate your level of agreement with the following statements about approval-based authorisation mechanisms, including ERC-20 `approve`/`transferFrom`, ERC-2612 `permit`, and ERC-721/ERC-1155 `setApprovalForAll`, and their associated security risks. - Gravity of Risk: I believe the security risks posed by approvals are a critical not just a theoretical or edge-case problem. Approval-based mechanisms can expose users to phishing or misleading authorisation risks when permissions are broad, persistent with no deadline, poorly scoped, or difficult for wallets to display clearly.
+
+#### Q15_2
+
+Please indicate your level of agreement with the following statements about approval-based authorisation mechanisms, including ERC-20 `approve`/`transferFrom`, ERC-2612 `permit`, and ERC-721/ERC-1155 `setApprovalForAll`, and their associated security risks. - Protocol-Level Problem: I consider the current approval implementation to be a fundamental misunderstanding risk in the ERC-20/721/1155 standards that should be addressed at the protocol level, not just through user education.
+
+#### Q15_3
+
+Please indicate your level of agreement with the following statements about approval-based authorisation mechanisms, including ERC-20 `approve`/`transferFrom`, ERC-2612 `permit`, and ERC-721/ERC-1155 `setApprovalForAll`, and their associated security risks. - Mitigation - Time-Bound Approvals: Implementing an expiry mechanism for operator approvals (e.g., approveForAll(operator, expiryTimestamp)) would be a highly effective way to mitigate these risks.
+
+#### Q15_4
+
+Please indicate your level of agreement with the following statements about approval-based authorisation mechanisms, including ERC-20 `approve`/`transferFrom`, ERC-2612 `permit`, and ERC-721/ERC-1155 `setApprovalForAll`, and their associated security risks. - Developer Responsibility: Smart contract developers building marketplaces or wallets have a responsibility to implement safeguards (e.g., clear warnings, default expiries) to protect users from this vulnerability.
+
+### G. Receiver Hooks and System Integration
+
+#### Q16_1
+
+Smart Contract Development: Implementing Token Receiver Hooks - Implementation: ERC-721, ERC-1155, ERC-1363, ERC-777: I am aware and agree that for a smart contract to safely receive tokens, it MUST implement a tokensReceived, onERC1155BatchReceived, and onTransferReceived hook as a critical safeguard for the function.
+
+#### Q16_2
+
+Smart Contract Development: Implementing Token Receiver Hooks - Risk - Re-entrancy: I agree that these receiver hooks introduce a major re-entrancy attack vector and must be designed with the checks-effects-interactions pattern in mind.
+
+#### Q16_3
+
+Smart Contract Development: Implementing Token Receiver Hooks - Risk - Token Lock/Loss: I understand that failing to implement receiver hooks functions will result in transferred tokens being permanently locked and unrecoverable in the recipient contract for these standards.
+
+#### Q16_4
+
+Smart Contract Development: Implementing Token Receiver Hooks - Development Diligence: In my own development, I meticulously check the token standard I am integrating and always implement the required receiver interface before deployment.
+
+### H. Future Outlook and Agentic Systems
+
+#### Q17
+
+AI Agents and Agentic Economy:  Please indicate your level of agreement with the following statement:
+
+I am currently using, experimenting with, or planning to support AI-agent-related standards or mechanisms, such as ERC-8004 trustless agents, EIP-7702 account delegation, agent wallets, autonomous transaction execution, or agent-to-agent coordination. I believe these agentic-economy use cases will become increasingly important, but will also introduce new implementation and security challenges, including wallet-agent trust, accountability, and cross-contract interoperability.
+
+#### Q18
+
+The growing number of ERC standards and extensions increases development complexity by making it harder to identify which specifications, dependencies, interfaces, and security assumptions must be implemented together for correct interoperability.
+
+#### Q19
+
+Future Outlook and Adoption: ERC standard development is evolving in a developer-friendly direction and I am confident in adopting to new ERC standards quickly.
+
+## Reporting Note
+
+Valid response counts vary by item because some detailed questions were introduced in the extended survey instrument. Percentages reported in the paper are calculated using item-level valid responses.
